@@ -5,7 +5,6 @@ Generate **Cloudflare WARP** configs as **WireGuard** or **AmneziaWG**. Deployab
 ساخت کانفیگ **Cloudflare WARP** بهصورت **WireGuard** و **AmneziaWG**، قابل دیپلوی روی **Vercel**، **Railway** و **Cloudflare Workers**. پنل وب دوزبانه است: **انگلیسی زبان اصلی و فارسی زبان دوم** است (با دکمهٔ `EN` / `FA` بالای صفحه قابل تعویض).
 
 Maintainer / نگهدارنده: [soroush-maximilian](https://github.com/soroush-maximilian) · https://github.com/soroush-maximilian
-Original idea / ایده و کد اصلی: [Peyman (Ptechgithub)](https://github.com/Ptechgithub)
 
 ---
 
@@ -121,6 +120,8 @@ npm run build    # production build
 
 > Jc is a **packet count**; Jmin/Jmax are **byte sizes** and must satisfy `Jmin ≤ Jmax` (not `Jmin ≤ Jc`). Cloudflare WARP is plain WireGuard, so S/H and 3.x parameters are ignored in WARP mode.
 
+> Default MTU is **1380**. You can increase it up to **1420** if your network needs it.
+
 **فارسی**
 1. مسیر `/` برای WireGuard ساده و `/amnezia` برای صفحهٔ واحد سازنده است.
 2. در `/amnezia` یکی از دو منبع را انتخاب کنید: «وایرگارد من» (چسباندن کانفیگها و استخراج پارامترها) یا «وایرگارد ساختهشده با WARP» (کلید تازه و منبع Endpoint).
@@ -135,6 +136,8 @@ npm run build    # production build
 | دلخواه | مقادیر معتبر یا **مقادیر تصادفی** (Jc 3–10، Jmin 40–80) |
 
 > Jc تعداد پکت است؛ Jmin/Jmax اندازه به بایتاند و باید `Jmin ≤ Jmax` باشند (نه `Jmin ≤ Jc`). سرور WARP معمولی است، بنابراین S/H و 3.x در حالت WARP نادیده گرفته میشوند.
+
+> MTU پیشفرض **۱۳۸۰** است و در صورت نیاز تا **۱۴۲۰** قابل افزایش است.
 
 ### Custom endpoints / Endpointهای شخصی
 Paste scanner output (extra text such as ping is ignored, duplicates removed):

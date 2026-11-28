@@ -1,6 +1,5 @@
 /**
  * Cloudflare WARP -> WireGuard config generator (Cloudflare Worker, ES module)
- * Original idea: Peyman — https://github.com/Ptechgithub
  *
  * Changes vs. the original:
  *  - ES Modules syntax (`export default { fetch }`) instead of the legacy
@@ -21,7 +20,7 @@ const ENDPOINTS_URL =
 
 const FALLBACK_ENDPOINT = { ip: '8.39.204.72', port: 7156 };
 const LOCAL_IPV4 = '172.16.0.2/32';
-const MTU = 1280;
+const MTU = 1380;
 const DEFAULT_NAME = 'sevo-wg';
 const MAX_BATCH = 200;
 const NAME_RE = /^[A-Za-z0-9_-]{1,32}$/;
