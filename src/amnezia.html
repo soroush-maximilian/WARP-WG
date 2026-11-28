@@ -90,14 +90,13 @@
   .toast{position:fixed;inset-inline-end:22px;bottom:22px;z-index:10;background:var(--panel);border:1px solid var(--border-strong);border-radius:10px;padding:11px 16px;font-size:13px;color:var(--text);box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
   .toast.show{opacity:1;transform:none}
   /* bilingual primary/secondary strings */
-  .tr{display:flex;flex-direction:column;gap:1px}
-  .tr .en{font-size:1em;color:inherit}
-  .tr .fa{font-size:.82em;color:var(--faint);font-style:normal}
-  body.lang-fa .tr .en{order:2;font-size:.82em;color:var(--faint)}
-  body.lang-fa .tr .fa{order:1;font-size:1em;color:inherit}
+  /* one complete language at a time: EN by default, FA when toggled */
+  .tr{display:inline}
+  .tr .en{display:inline;font-size:1em;color:inherit}
+  .tr .fa{display:none;font-size:1em;color:inherit;font-style:normal}
+  body.lang-fa .tr .en{display:none}
+  body.lang-fa .tr .fa{display:inline}
   .btn .tr{flex-direction:row;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
-  .seg button .tr{flex-direction:row;gap:5px}
-  .seg button .tr .fa{font-size:.78em}
   @media(max-width:920px){.workspace{grid-template-columns:1fr}.output-panel{position:static}pre.config{max-height:none;min-height:260px}h1{font-size:22px}}
   @media(max-width:560px){.app{padding:20px 14px 40px}.grid,.grid-3{grid-template-columns:1fr}.panel-body{padding:16px}.output-actions{flex-direction:column}.output-actions .btn{width:100%}}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -150,10 +149,10 @@
             <div class="field">
               <label for="epSource"><span class="tr"><span class="en">Endpoint source</span><span class="fa" lang="fa" dir="rtl">منبع Endpoint</span></span></label>
               <select id="epSource" class="control" dir="ltr">
-                <option value="public">Public list (random) / لیست عمومی (تصادفی)</option>
-                <option value="ipv4">Recommended IPv4 / IPv4 پیشنهادی</option>
-                <option value="ipv6">Recommended IPv6 / IPv6 پیشنهادی</option>
-                <option value="mine">My saved list / لیست من</option>
+                <option value="public" data-en="Public list (random)" data-fa="لیست عمومی (تصادفی)">Public list (random)</option>
+                <option value="ipv4" data-en="Recommended IPv4" data-fa="IPv4 پیشنهادی">Recommended IPv4</option>
+                <option value="ipv6" data-en="Recommended IPv6" data-fa="IPv6 پیشنهادی">Recommended IPv6</option>
+                <option value="mine" data-en="My saved list" data-fa="لیست من">My saved list</option>
               </select>
             </div>
             <div class="field">
@@ -188,10 +187,10 @@
             <div class="field">
               <label for="preset"><span class="tr"><span class="en">Preset</span><span class="fa" lang="fa" dir="rtl">پریست</span></span></label>
               <select id="preset" class="control" dir="ltr">
-                <option value="light">Light (3 / 40 / 70) / سبک</option>
-                <option value="medium">Medium (5 / 65 / 220) / متوسط</option>
-                <option value="heavy">Heavy (10 / 80 / 1000) / سنگین</option>
-                <option value="custom">Custom / دلخواه</option>
+                <option value="light" data-en="Light (3 / 40 / 70)" data-fa="سبک (3 / 40 / 70)">Light (3 / 40 / 70)</option>
+                <option value="medium" data-en="Medium (5 / 65 / 220)" data-fa="متوسط (5 / 65 / 220)">Medium (5 / 65 / 220)</option>
+                <option value="heavy" data-en="Heavy (10 / 80 / 1000)" data-fa="سنگین (10 / 80 / 1000)">Heavy (10 / 80 / 1000)</option>
+                <option value="custom" data-en="Custom" data-fa="دلخواه">Custom</option>
               </select>
             </div>
             <div class="field">
@@ -757,10 +756,14 @@
     lang = next==='fa' ? 'fa' : 'en';
     document.body.classList.toggle('lang-fa', lang==='fa');
     document.documentElement.lang = lang;
+    document.documentElement.dir = lang==='fa' ? 'rtl' : 'ltr';
     $('lang-en').classList.toggle('on', lang==='en');
     $('lang-fa').classList.toggle('on', lang==='fa');
     $('lang-en').setAttribute('aria-pressed', String(lang==='en'));
     $('lang-fa').setAttribute('aria-pressed', String(lang==='fa'));
+    Array.prototype.forEach.call(document.querySelectorAll('option[data-en]'), function(o){
+      o.textContent = lang==='fa' ? o.getAttribute('data-fa') : o.getAttribute('data-en');
+    });
     try{ localStorage.setItem('awg-lang', lang); }catch(e){}
     updateShNote();
     if(bases.length) rebuild(); else setStatus(T('آماده است.'));
