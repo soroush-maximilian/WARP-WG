@@ -85,6 +85,8 @@ The app needs no environment variables to run. `.env.example` lists optional var
 
 ## Local development
 
+Node.js **>= 20.9.0** is required (Next.js 16). The repository pins `20.11.1` in `.nvmrc` and `engines.node`, so Railway/Nixpacks picks Node 20 instead of Node 18.
+
 ```bash
 npm install
 npm run dev      # http://localhost:3000
@@ -232,6 +234,8 @@ npm run deploy:worker
 برای اجرای برنامه نیازی به متغیر محیطی نیست. فایل `.env.example` متغیرهای اختیاری CLIها (`VERCEL_TOKEN`، `CLOUDFLARE_API_TOKEN`، `CLOUDFLARE_ACCOUNT_ID`، `RAILWAY_TOKEN`) و `PORT` محلی را فهرست میکند. آن را کپی کرده و هرگز فایل `.env` واقعی را کامیت نکنید.
 
 ## اجرای محلی
+
+Node.js **>= 20.9.0** لازم است (Next.js 16). مخزن نسخهٔ `20.11.1` را در `.nvmrc` و `engines.node` قفل کرده تا Railway/Nixpacks از Node 20 استفاده کند نه Node 18.
 
 ```bash
 npm install
