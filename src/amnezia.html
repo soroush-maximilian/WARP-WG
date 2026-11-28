@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f28c28">
-<title>سازنده کانفیگ AmneziaWG | WARP</title>
+<title>AmneziaWG Config Builder / سازنده کانفیگ AmneziaWG | WARP</title>
 <style>
   :root{
     --bg:#0b1118;--panel:#131d28;--panel-2:#0f1822;--field:#0a121b;
@@ -89,6 +89,15 @@
   .footer a{color:var(--muted)}
   .toast{position:fixed;inset-inline-end:22px;bottom:22px;z-index:10;background:var(--panel);border:1px solid var(--border-strong);border-radius:10px;padding:11px 16px;font-size:13px;color:var(--text);box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}
   .toast.show{opacity:1;transform:none}
+  /* bilingual primary/secondary strings */
+  .tr{display:flex;flex-direction:column;gap:1px}
+  .tr .en{font-size:1em;color:inherit}
+  .tr .fa{font-size:.82em;color:var(--faint);font-style:normal}
+  body.lang-fa .tr .en{order:2;font-size:.82em;color:var(--faint)}
+  body.lang-fa .tr .fa{order:1;font-size:1em;color:inherit}
+  .btn .tr{flex-direction:row;gap:6px;flex-wrap:wrap;justify-content:center;align-items:center}
+  .seg button .tr{flex-direction:row;gap:5px}
+  .seg button .tr .fa{font-size:.78em}
   @media(max-width:920px){.workspace{grid-template-columns:1fr}.output-panel{position:static}pre.config{max-height:none;min-height:260px}h1{font-size:22px}}
   @media(max-width:560px){.app{padding:20px 14px 40px}.grid,.grid-3{grid-template-columns:1fr}.panel-body{padding:16px}.output-actions{flex-direction:column}.output-actions .btn{width:100%}}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -99,93 +108,99 @@
   <header class="masthead">
     <div class="topline">
       <div class="wordmark">AMNEZIA<b>·</b>WG / CONFIG BUILDER</div>
-      <nav class="tabs"><a href="/">WireGuard</a><a class="on" href="/amnezia">AmneziaWG</a></nav>
+      <div class="row" style="justify-content:flex-end;gap:8px">
+        <div class="seg" style="margin:0" role="group" aria-label="Language">
+          <button id="lang-en" class="on" type="button" aria-pressed="true">EN</button>
+          <button id="lang-fa" type="button" aria-pressed="false">FA</button>
+        </div>
+        <nav class="tabs"><a href="/">WireGuard</a><a class="on" href="/amnezia">AmneziaWG</a></nav>
+      </div>
     </div>
-    <h1>سازنده کانفیگ AmneziaWG</h1>
-    <p class="lede">کانفیگ وایرگارد خودتان را بچسبانید یا یک کانفیگ تازه با کلید WARP بسازید؛ پارامترهای مبهمسازی AmneziaWG در مرورگر شما اضافه میشود.</p>
-    <div class="notice"><span class="dot"></span><span>خروجی AmneziaWG فقط با کلاینت AmneziaWG کار میکند، نه برنامه WireGuard معمولی.</span></div>
+    <h1><span class="tr"><span class="en">AmneziaWG Config Builder</span><span class="fa" lang="fa" dir="rtl">سازنده کانفیگ AmneziaWG</span></span></h1>
+    <p class="lede"><span class="tr"><span class="en">Paste your own WireGuard config, or generate a fresh one with a WARP key. AmneziaWG obfuscation parameters are added right in your browser.</span><span class="fa" lang="fa" dir="rtl">کانفیگ وایرگارد خودتان را بچسبانید یا یک کانفیگ تازه با کلید WARP بسازید؛ پارامترهای مبهمسازی AmneziaWG در مرورگر شما اضافه میشود.</span></span></p>
+    <div class="notice"><span class="dot"></span><span class="tr"><span class="en">The AmneziaWG output only works with an AmneziaWG client, not the regular WireGuard app.</span><span class="fa" lang="fa" dir="rtl">خروجی AmneziaWG فقط با کلاینت AmneziaWG کار میکند، نه برنامه WireGuard معمولی.</span></span></div>
   </header>
 
   <main class="workspace">
     <section class="panel">
-      <div class="panel-head"><h2>ورودی کانفیگ</h2><span class="step">01 / SOURCE</span></div>
+      <div class="panel-head"><h2><span class="tr"><span class="en">Config input</span><span class="fa" lang="fa" dir="rtl">ورودی کانفیگ</span></span></h2><span class="step">01 / SOURCE</span></div>
       <div class="panel-body">
 
         <div class="block">
-          <h3 class="block-title">منبع کانفیگ <small>دو حالت</small></h3>
-          <p class="block-hint">یکی از دو منابع زیر را انتخاب کنید.</p>
-          <div class="seg" role="tablist" aria-label="منبع کانفیگ">
-            <button id="src-user" role="tab" tabindex="0" type="button" aria-selected="true">وایرگارد من</button>
-            <button id="src-warp" role="tab" tabindex="-1" type="button" aria-selected="false">وایرگارد ساختهشده با WARP</button>
+          <h3 class="block-title"><span class="tr"><span class="en">Config source</span><span class="fa" lang="fa" dir="rtl">منبع کانفیگ</span></span> <small><span class="tr"><span class="en">two modes</span><span class="fa" lang="fa" dir="rtl">دو حالت</span></span></small></h3>
+          <p class="block-hint"><span class="tr"><span class="en">Choose one of the two sources below.</span><span class="fa" lang="fa" dir="rtl">یکی از دو منابع زیر را انتخاب کنید.</span></span></p>
+          <div class="seg" role="tablist" aria-label="Config source">
+            <button id="src-user" role="tab" tabindex="0" type="button" aria-selected="true"><span class="tr"><span class="en">My WireGuard</span><span class="fa" lang="fa" dir="rtl">وایرگارد من</span></span></button>
+            <button id="src-warp" role="tab" tabindex="-1" type="button" aria-selected="false"><span class="tr"><span class="en">WARP-generated WireGuard</span><span class="fa" lang="fa" dir="rtl">وایرگارد ساختهشده با WARP</span></span></button>
           </div>
 
           <div id="userBox">
             <div class="field">
-              <label for="userConf">کانفیگ(های) WireGuard</label>
+              <label for="userConf"><span class="tr"><span class="en">WireGuard config(s)</span><span class="fa" lang="fa" dir="rtl">کانفیگ(های) WireGuard</span></span></label>
               <textarea id="userConf" class="control" dir="ltr" spellcheck="false" autocomplete="off" placeholder="[Interface]&#10;PrivateKey = ...&#10;Address = 10.0.0.2/32&#10;[Peer]&#10;PublicKey = ...&#10;Endpoint = 162.159.192.1:2408"></textarea>
-              <div class="hint">چند کانفیگ را پشت سر هم بچسبانید؛ هر کانفیگ جداگانه ساخته میشود. خطوطی مانند <span dir="ltr"># ===== name.conf =====</span> هم به عنوان جداکننده و نام فایل شناخته میشوند. پارامترهای Amnezia موجود در کانفیگ هم استخراج میشوند.</div>
+              <div class="hint"><span class="tr"><span class="en">Paste several configs back to back; each becomes a separate file. Lines like <span dir="ltr"># ===== name.conf =====</span> act as separators and file names. Existing Amnezia parameters are extracted too.</span><span class="fa" lang="fa" dir="rtl">چند کانفیگ را پشت سر هم بچسبانید؛ هر کانفیگ جداگانه ساخته میشود. خطوطی مانند <span dir="ltr"># ===== name.conf =====</span> جداکننده و نام فایلاند. پارامترهای Amnezia موجود هم استخراج میشوند.</span></span></div>
             </div>
             <div class="row">
-              <button id="parseUser" class="btn btn-sm" type="button">استخراج فیلدها از کانفیگ</button>
-              <button id="buildUser" class="btn btn-primary" type="button">ساخت از کانفیگ من</button>
+              <button id="parseUser" class="btn btn-sm" type="button"><span class="tr"><span class="en">Extract fields</span><span class="fa" lang="fa" dir="rtl">استخراج فیلدها از کانفیگ</span></span></button>
+              <button id="buildUser" class="btn btn-primary" type="button"><span class="tr"><span class="en">Build from my config</span><span class="fa" lang="fa" dir="rtl">ساخت از کانفیگ من</span></span></button>
             </div>
           </div>
 
           <div id="warpBox" class="hidden">
             <div class="field">
-              <label for="epSource">منبع Endpoint</label>
+              <label for="epSource"><span class="tr"><span class="en">Endpoint source</span><span class="fa" lang="fa" dir="rtl">منبع Endpoint</span></span></label>
               <select id="epSource" class="control" dir="ltr">
-                <option value="public">لیست عمومی (انتخاب تصادفی)</option>
-                <option value="ipv4">IPv4 پیشنهادی</option>
-                <option value="ipv6">IPv6 پیشنهادی</option>
-                <option value="mine">لیست من ( Endpoint های ذخیرهشده)</option>
+                <option value="public">Public list (random) / لیست عمومی (تصادفی)</option>
+                <option value="ipv4">Recommended IPv4 / IPv4 پیشنهادی</option>
+                <option value="ipv6">Recommended IPv6 / IPv6 پیشنهادی</option>
+                <option value="mine">My saved list / لیست من</option>
               </select>
             </div>
             <div class="field">
-              <label for="ep">Endpoint دلخواه <small>(اختیاری)</small></label>
+              <label for="ep"><span class="tr"><span class="en">Custom endpoint <small>(optional)</small></span><span class="fa" lang="fa" dir="rtl">Endpoint دلخواه (اختیاری)</span></span></label>
               <input id="ep" class="control" dir="ltr" spellcheck="false" autocomplete="off" placeholder="162.159.192.1:2408">
-              <div class="hint">اگر پر باشد، روی منبع «لیست عمومی» استفاده میشود.</div>
+              <div class="hint"><span class="tr"><span class="en">If set, it is used with the "Public list" source.</span><span class="fa" lang="fa" dir="rtl">اگر پر باشد، روی منبع «لیست عمومی» استفاده میشود.</span></span></div>
             </div>
             <details class="advanced">
-              <summary>Endpointهای من (خروجی اسکنر)</summary>
+              <summary><span class="tr"><span class="en">My endpoints (scanner output)</span><span class="fa" lang="fa" dir="rtl">Endpointهای من (خروجی اسکنر)</span></span></summary>
               <div class="advanced-body">
                 <textarea id="eps" class="control" dir="ltr" spellcheck="false" placeholder="162.159.192.1:2408&#10;188.114.97.5:864 ping 45ms&#10;[2606:4700:d0::1]:2408" style="min-height:100px"></textarea>
                 <div class="row" style="margin-top:10px">
-                  <button id="saveEps" class="btn btn-sm" type="button">افزودن و ذخیره</button>
-                  <button id="clearEps" class="btn btn-sm btn-quiet" type="button">پاک کردن</button>
+                  <button id="saveEps" class="btn btn-sm" type="button"><span class="tr"><span class="en">Add &amp; save</span><span class="fa" lang="fa" dir="rtl">افزودن و ذخیره</span></span></button>
+                  <button id="clearEps" class="btn btn-sm btn-quiet" type="button"><span class="tr"><span class="en">Clear</span><span class="fa" lang="fa" dir="rtl">پاک کردن</span></span></button>
                 </div>
                 <div class="hint" id="epsStatus"></div>
               </div>
             </details>
             <div class="field" style="margin-top:14px">
-              <label for="warpName">نام کانفیگ</label>
+              <label for="warpName"><span class="tr"><span class="en">Config name</span><span class="fa" lang="fa" dir="rtl">نام کانفیگ</span></span></label>
               <input id="warpName" class="control" dir="ltr" spellcheck="false" maxlength="32" value="sevo-awg">
             </div>
-            <button id="buildWarp" class="btn btn-primary" type="button">ساخت کانفیگ WARP تازه</button>
+            <button id="buildWarp" class="btn btn-primary" type="button"><span class="tr"><span class="en">Generate fresh WARP config</span><span class="fa" lang="fa" dir="rtl">ساخت کانفیگ WARP تازه</span></span></button>
           </div>
         </div>
 
         <div class="block">
-          <h3 class="block-title">پارامترهای AmneziaWG</h3>
-          <p class="block-hint">Jc تعداد پکتهاست (۱–۱۲۸)؛ Jmin و Jmax اندازهٔ پکت به بایت است و باید Jmin ≤ Jmax باشد. پیشفرضها واقعیتر شدهاند.</p>
+          <h3 class="block-title"><span class="tr"><span class="en">AmneziaWG parameters</span><span class="fa" lang="fa" dir="rtl">پارامترهای AmneziaWG</span></span></h3>
+          <p class="block-hint"><span class="tr"><span class="en">Jc is the packet count (1–128); Jmin/Jmax are packet sizes in bytes, with Jmin ≤ Jmax. Defaults are realistic.</span><span class="fa" lang="fa" dir="rtl">Jc تعداد پکتهاست (۱–۱۲۸)؛ Jmin و Jmax اندازهٔ پکت به بایت است و باید Jmin ≤ Jmax باشد. پیشفرضها واقعیتر شدهاند.</span></span></p>
 
           <div class="grid-3">
             <div class="field">
-              <label for="preset">پریست</label>
+              <label for="preset"><span class="tr"><span class="en">Preset</span><span class="fa" lang="fa" dir="rtl">پریست</span></span></label>
               <select id="preset" class="control" dir="ltr">
-                <option value="light">سبک (3 / 40 / 70)</option>
-                <option value="medium">متوسط (5 / 65 / 220)</option>
-                <option value="heavy">سنگین (10 / 80 / 1000)</option>
-                <option value="custom">دلخواه</option>
+                <option value="light">Light (3 / 40 / 70) / سبک</option>
+                <option value="medium">Medium (5 / 65 / 220) / متوسط</option>
+                <option value="heavy">Heavy (10 / 80 / 1000) / سنگین</option>
+                <option value="custom">Custom / دلخواه</option>
               </select>
             </div>
             <div class="field">
-              <label for="mtu">MTU</label>
+              <label for="mtu"><span class="tr"><span class="en">MTU</span><span class="fa" lang="fa" dir="rtl">MTU</span></span></label>
               <input id="mtu" class="control" dir="ltr" inputmode="numeric" value="1280">
             </div>
             <div class="field">
               <label>&nbsp;</label>
-              <button id="randomize" class="btn btn-sm" type="button" style="width:100%">مقادیر تصادفی</button>
+              <button id="randomize" class="btn btn-sm" type="button" style="width:100%"><span class="tr"><span class="en">Randomize</span><span class="fa" lang="fa" dir="rtl">مقادیر تصادفی</span></span></button>
             </div>
           </div>
 
@@ -196,16 +211,16 @@
           </div>
 
           <details class="advanced">
-            <summary>پارامترهای پیشرفته (I / S / H / 3.x)</summary>
+            <summary><span class="tr"><span class="en">Advanced (I / S / H / 3.x)</span><span class="fa" lang="fa" dir="rtl">پارامترهای پیشرفته (I / S / H / 3.x)</span></span></summary>
             <div class="advanced-body">
-              <label class="switch"><input id="enableI" type="checkbox">فعال سازی Amnezia 1.5 (I1–I5)</label>
-              <p class="hint" style="margin:2px 0 10px">هر فیلد الگوی CPS است، مثل <span dir="ltr">&lt;r 20&gt;</span>. برچسبها: <span dir="ltr">&lt;b 0x...&gt; &lt;r N&gt; &lt;t&gt; &lt;c&gt; &lt;wt N&gt;</span>.</p>
+              <label class="switch"><input id="enableI" type="checkbox"><span class="tr"><span class="en">Enable Amnezia 1.5 (I1–I5)</span><span class="fa" lang="fa" dir="rtl">فعال سازی Amnezia 1.5 (I1–I5)</span></span></label>
+              <p class="hint"><span class="tr"><span class="en">Each field is a CPS pattern, e.g. <span dir="ltr">&lt;r 20&gt;</span>. Tags: <span dir="ltr">&lt;b 0x...&gt; &lt;r N&gt; &lt;t&gt; &lt;c&gt; &lt;wt N&gt;</span>.</span><span class="fa" lang="fa" dir="rtl">هر فیلد الگوی CPS است، مثل <span dir="ltr">&lt;r 20&gt;</span>. برچسبها: <span dir="ltr">&lt;b 0x...&gt; &lt;r N&gt; &lt;t&gt; &lt;c&gt; &lt;wt N&gt;</span>.</span></span></p>
               <div class="grid-3" id="i-fields"></div>
-              <label class="switch"><input id="enableSH" type="checkbox">فعال سازی Amnezia 2.0 (S1–S4 / H1–H4)</label>
-              <p class="hint" style="margin:2px 0 6px">مقادیر S و H حتماً باید با سرور یکسان باشند.</p>
+              <label class="switch"><input id="enableSH" type="checkbox"><span class="tr"><span class="en">Enable Amnezia 2.0 (S1–S4 / H1–H4)</span><span class="fa" lang="fa" dir="rtl">فعال سازی Amnezia 2.0 (S1–S4 / H1–H4)</span></span></label>
+              <p class="hint"><span class="tr"><span class="en">S and H values must match the server exactly.</span><span class="fa" lang="fa" dir="rtl">مقادیر S و H حتماً باید با سرور یکسان باشند.</span></span></p>
               <p class="warning" id="shNote"></p>
               <div class="grid-3" id="sh-fields"></div>
-              <label class="switch"><input id="enableV3" type="checkbox">فعال سازی Amnezia 3.0 / 3.1</label>
+              <label class="switch"><input id="enableV3" type="checkbox"><span class="tr"><span class="en">Enable Amnezia 3.0 / 3.1</span><span class="fa" lang="fa" dir="rtl">فعال سازی Amnezia 3.0 / 3.1</span></span></label>
               <p class="warning" id="v3Note"></p>
               <div id="v3-fields">
                 <div class="field"><label for="adv-HeaderProtectionKey">HeaderProtectionKey</label><input id="adv-HeaderProtectionKey" class="control" dir="ltr" spellcheck="false" placeholder="base64 32-byte key"></div>
@@ -228,27 +243,27 @@
 
     <aside class="panel output-panel">
       <div class="panel-head">
-        <h2>خروجی</h2>
-        <div class="seg" style="margin:0" role="tablist" aria-label="نوع خروجی">
-          <button id="tab-amnezia" role="tab" tabindex="0" aria-selected="true" type="button">AmneziaWG</button>
-          <button id="tab-wg" role="tab" tabindex="-1" aria-selected="false" type="button">WireGuard</button>
+        <h2><span class="tr"><span class="en">Output</span><span class="fa" lang="fa" dir="rtl">خروجی</span></span></h2>
+        <div class="seg" style="margin:0" role="tablist" aria-label="Output format">
+          <button id="tab-amnezia" role="tab" tabindex="0" aria-selected="true" type="button"><span class="tr"><span class="en">AmneziaWG</span><span class="fa" lang="fa" dir="rtl">AmneziaWG</span></span></button>
+          <button id="tab-wg" role="tab" tabindex="-1" aria-selected="false" type="button"><span class="tr"><span class="en">WireGuard</span><span class="fa" lang="fa" dir="rtl">WireGuard</span></span></button>
         </div>
       </div>
       <div class="output-meta">
-        <span>فایل: <b id="fileName">amnezia.conf</b></span>
+        <span><span class="tr"><span class="en">File:</span><span class="fa" lang="fa" dir="rtl">فایل:</span></span> <b id="fileName">amnezia.conf</b></span>
         <span id="modeLabel">AmneziaWG</span>
       </div>
-      <div id="status" class="status" role="status" aria-live="polite">آماده است.</div>
+      <div id="status" class="status" role="status" aria-live="polite">Ready.</div>
       <pre class="config" id="output" dir="ltr" tabindex="0"></pre>
       <div class="output-actions">
-        <button id="copy" class="btn btn-primary" type="button">کپی کانفیگ</button>
-        <button id="download" class="btn" type="button">دانلود .conf / .zip</button>
-        <button id="reset" class="btn btn-quiet" type="button">پاک کردن</button>
+        <button id="copy" class="btn btn-primary" type="button"><span class="tr"><span class="en">Copy config</span><span class="fa" lang="fa" dir="rtl">کپی کانفیگ</span></span></button>
+        <button id="download" class="btn" type="button"><span class="tr"><span class="en">Download .conf / .zip</span><span class="fa" lang="fa" dir="rtl">دانلود .conf / .zip</span></span></button>
+        <button id="reset" class="btn btn-quiet" type="button"><span class="tr"><span class="en">Reset</span><span class="fa" lang="fa" dir="rtl">پاک کردن</span></span></button>
       </div>
     </aside>
   </main>
 
-  <p class="footer">همهٔ پردازشها در مرورگر انجام میشود · فقط تنظیمات فرم (بدون کلید خصوصی و متن کانفیگ) در localStorage ذخیره میشود · <a href="https://github.com/soroush-maximilian" target="_blank" rel="noopener noreferrer">soroush-maximilian</a> · <a href="/help">/help</a></p>
+  <p class="footer"><span class="tr"><span class="en">All processing happens in your browser. Only form settings (no private keys or config text) are stored in localStorage.</span><span class="fa" lang="fa" dir="rtl">همهٔ پردازشها در مرورگر انجام میشود · فقط تنظیمات فرم (بدون کلید خصوصی و متن کانفیگ) در localStorage ذخیره میشود.</span></span> · <a href="https://github.com/soroush-maximilian" target="_blank" rel="noopener noreferrer">soroush-maximilian</a> · <a href="/help">/help</a></p>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -256,6 +271,9 @@
 (function(){
   'use strict';
   var $ = function(id){ return document.getElementById(id); };
+  var lang = 'en';
+  var DICT = {' Endpoint ذخیره شده است (با صفحهٔ WireGuard مشترک).': ' endpoint(s) saved (shared with the WireGuard page).', 'هیچ Endpoint ذخیرهای وجود ندارد.': 'No saved endpoints.', ' باید عدد صحیح باشد.': ' must be an integer.', ' باید بین ': ' must be between ', ' و ': ' and ', 'Jmax باید بزرگتر از Jmin باشد.': 'Jmax must be greater than Jmin.', 'الگوی CPS نامعتبر است. برچسبهای مجاز: <b 0x...>، <r N>، <t>، <c>، <wt N>.': 'Invalid CPS pattern. Allowed tags: <b 0x...>, <r N>, <t>, <c>, <wt N>.', 'S1+56 نباید برابر S2 باشد (دو handshake هماندازه میشوند).': 'S1+56 must not equal S2 (both handshakes would have the same size).', 'مقدار ': 'Value ', ' باید عدد یا بازهای معتبر (1-65535) باشد.': ' must be a number or a valid range (1-65535).', 'بازههای H نباید همپوشانی داشته باشند (': 'H ranges must not overlap (', 'HeaderProtectionKey باید کلید base64 طول ۳۲ بایت باشد.': 'HeaderProtectionKey must be a 32-byte base64 key.', 'HeaderProtectionKey باید دقیقاً ۳۲ بایت باشد.': 'HeaderProtectionKey must be exactly 32 bytes.', 'HeaderProtectionKey معتبر نیست.': 'HeaderProtectionKey is invalid.', 'ContentPaddingAddition باید 0-64 یا بازهای در این محدوده باشد.': 'ContentPaddingAddition must be 0-64 or a range within it.', ' باید عدد یا بازه باشد.': ' must be a number or range.', 'هر RekeyAfterTime باید کوچکتر از هر RejectAfterTime باشد.': 'Every RekeyAfterTime must be smaller than every RejectAfterTime.', 'WireGuard (بدون پارامترهای اضافی)': 'WireGuard (no extra parameters)', 'خطا: ': 'Error: ', ' کانفیگ ساخته شد.': ' config(s) built.', ' (برای دانلود همه، ZIP را بگیرید.)': ' (Use Download to get them all as a ZIP.)', 'هیچ کانفیگ معتبری پیدا نشد.': 'No valid config found.', ' فیلد از کانفیگ استخراج شد.': ' fields extracted from the config.', 'پارامتر اضافهای در کانفیگ نبود.': 'No extra parameters found in the config.', 'کانفیگ شمارهٔ ': 'Config #', ' فاقد PrivateKey یا PublicKey است.': ' is missing PrivateKey or PublicKey.', 'در حال ساخت...': 'Building...', 'هیچ کانفیگی ساخته نشد.': 'No configs were generated.', 'کانفیگ پایه نامعتبر است.': 'Base config is invalid.', 'برای کانفیگ WARP، مقادیر S/H نادیده گرفته میشوند و همان مقادیر استاندارد WireGuard (0 / 1-4) استفاده میشود.': 'For WARP configs, S/H are ignored; standard WireGuard values (0 / 1-4) are used.', 'سرور WARP از 3.x پشتیبانی نمیکند؛ این پارامترها هم نادیده گرفته میشوند.': 'WARP servers do not support 3.x; these parameters are ignored too.', 'فقط در صورتی فعال کنید که سرور شما AmneziaWG باشد؛ در غیر این صورت اتصال برقرار نمیشود.': 'Enable only if your server is AmneziaWG; otherwise the connection will fail.', 'برای AmneziaWG 3.0/3.1 است؛ مقدارها باید با سرور مطابقت داشته باشند.': 'For AmneziaWG 3.0/3.1; values must match the server.', 'آماده است.': 'Ready.', 'مقادیر تصادفی اعمال شدند.': 'Random values applied.', 'خروجی خالی است.': 'Output is empty.', 'کپی نبود؛ متن را دستی انتخاب کنید.': 'Could not copy; select the text manually.', 'کانفیگ کپی شد.': 'Config copied.', 'فایل دانلود شد.': 'File downloaded.', 'فیلدها پاک شدند.': 'Fields cleared.', 'هیچ Endpoint معتبری پیدا نشد.': 'No valid endpoint found.', ' Endpoint ذخیره شد.': ' endpoints saved.', 'لیست Endpoint پاک شد.': 'Endpoint list cleared.'};
+  function T(s){ return lang==='fa' ? s : (DICT[s]!==undefined ? DICT[s] : s); }
   var NL = '\n';
   var EP_KEY = 'warp_my_endpoints';
   var STORE = 'amnezia-wg-builder-v1';
@@ -346,7 +364,7 @@
   function refreshEps(){
     var a=loadEndpoints();
     $('eps').value = a.join(NL);
-    $('epsStatus').textContent = a.length ? (a.length+' Endpoint ذخیره شده است (با صفحهٔ WireGuard مشترک).') : 'هیچ Endpoint ذخیرهای وجود ندارد.';
+    $('epsStatus').textContent = a.length ? (a.length+T(' Endpoint ذخیره شده است (با صفحهٔ WireGuard مشترک).')) : T('هیچ Endpoint ذخیرهای وجود ندارد.');
   }
 
   /* ---------- config parsing / building ---------- */
@@ -389,9 +407,9 @@
   }
 
   function intIn(name, v, lo, hi){
-    if(!/^\d+$/.test(String(v))) return name+' باید عدد صحیح باشد.';
+    if(!/^\d+$/.test(String(v))) return name+T(' باید عدد صحیح باشد.');
     var n=Number(v);
-    return (n<lo || n>hi) ? name+' باید بین '+lo+' و '+hi+' باشد.' : null;
+    return (n<lo || n>hi) ? name+T(' باید بین ')+lo+T(' و ')+hi+T(' باشد.') : null;
   }
   function rangeOf(v){
     if(/^\d+$/.test(String(v))){ var n=Number(v); return [n,n]; }
@@ -413,10 +431,10 @@
     e=intIn('Jc',p.jc,1,128); if(e) return e;
     e=intIn('Jmin',p.jmin,1,1279); if(e) return e;
     e=intIn('Jmax',p.jmax,1,1280); if(e) return e;
-    if(Number(p.jmax)<=Number(p.jmin)) return 'Jmax باید بزرگتر از Jmin باشد.';
+    if(Number(p.jmax)<=Number(p.jmin)) return T('Jmax باید بزرگتر از Jmin باشد.');
     e=intIn('MTU',val('mtu'),576,1500); if(e) return e;
     if(p._i.some(function(v){ return !validCps(v); }))
-      return 'الگوی CPS نامعتبر است. برچسبهای مجاز: <b 0x...>، <r N>، <t>، <c>، <wt N>.';
+      return T('الگوی CPS نامعتبر است. برچسبهای مجاز: <b 0x...>، <r N>، <t>، <c>، <wt N>.');
     var sLimits={S1:[0,1552],S2:[0,1608],S3:[0,1636],S4:[0,32]};
     Object.keys(p._sh).forEach(function(k){
       var lim=sLimits[k];
@@ -424,38 +442,38 @@
     });
     if(e) return e;
     if(p._sh.S1!==undefined && p._sh.S2!==undefined && Number(p._sh.S1)+56===Number(p._sh.S2))
-      return 'S1+56 نباید برابر S2 باشد (دو handshake هماندازه میشوند).';
+      return T('S1+56 نباید برابر S2 باشد (دو handshake هماندازه میشوند).');
     var hs=[];
     Object.keys(p._sh).forEach(function(k){
       if(k.charAt(0)!=='H') return;
       var r=rangeOf(p._sh[k]);
-      if(!r || r[0]<1 || r[1]>65535){ if(!e) e='مقدار '+k+' باید عدد یا بازهای معتبر (1-65535) باشد.'; return; }
+      if(!r || r[0]<1 || r[1]>65535){ if(!e) e=T('مقدار ')+k+T(' باید عدد یا بازهای معتبر (1-65535) باشد.'); return; }
       hs.push({k:k,a:r[0],b:r[1]});
     });
     if(e) return e;
     for(var i=0;i<hs.length;i++) for(var j=i+1;j<hs.length;j++)
       if(hs[i].a<=hs[j].b && hs[j].a<=hs[i].b)
-        return 'بازههای H نباید همپوشانی داشته باشند ('+hs[i].k+' و '+hs[j].k+').';
+        return T('بازههای H نباید همپوشانی داشته باشند (')+hs[i].k+T(' و ')+hs[j].k+').';
     if(p._v3.HeaderProtectionKey){
       var key=p._v3.HeaderProtectionKey;
-      if(!/^[A-Za-z0-9+/]{43}=$/.test(key)) return 'HeaderProtectionKey باید کلید base64 طول ۳۲ بایت باشد.';
-      try{ if(atob(key).length!==32) return 'HeaderProtectionKey باید دقیقاً ۳۲ بایت باشد.'; }
-      catch(err){ return 'HeaderProtectionKey معتبر نیست.'; }
+      if(!/^[A-Za-z0-9+/]{43}=$/.test(key)) return T('HeaderProtectionKey باید کلید base64 طول ۳۲ بایت باشد.');
+      try{ if(atob(key).length!==32) return T('HeaderProtectionKey باید دقیقاً ۳۲ بایت باشد.'); }
+      catch(err){ return T('HeaderProtectionKey معتبر نیست.'); }
     }
     if(p._v3.ContentPaddingAddition){
       var cp=rangeOf(p._v3.ContentPaddingAddition);
-      if(!cp || cp[0]<0 || cp[1]>64) return 'ContentPaddingAddition باید 0-64 یا بازهای در این محدوده باشد.';
+      if(!cp || cp[0]<0 || cp[1]>64) return T('ContentPaddingAddition باید 0-64 یا بازهای در این محدوده باشد.');
     }
     var ranges={};
     ['RekeyAfterTime','RekeyTimeout','RejectAfterTime','KeepaliveTimeout','MaxHandshakeAttempts'].forEach(function(k){
       if(!p._v3[k]) return;
       var r=rangeOf(p._v3[k]);
-      if(!r){ if(!e) e=k+' باید عدد یا بازه باشد.'; }
+      if(!r){ if(!e) e=k+T(' باید عدد یا بازه باشد.'); }
       else ranges[k]=r;
     });
     if(e) return e;
     if(ranges.RekeyAfterTime && ranges.RejectAfterTime && ranges.RekeyAfterTime[1]>=ranges.RejectAfterTime[0])
-      return 'هر RekeyAfterTime باید کوچکتر از هر RejectAfterTime باشد.';
+      return T('هر RekeyAfterTime باید کوچکتر از هر RejectAfterTime باشد.');
     return null;
   }
 
@@ -517,7 +535,7 @@
     $('output').innerHTML = highlight(text.replace(/\n$/,''));
     var baseName = source==='warp' ? (val('warpName')||'sevo-awg') : 'amnezia';
     $('fileName').textContent = files.length>1 ? baseName+'.zip' : (files.length ? files[0].name : baseName+'.conf');
-    $('modeLabel').textContent = mode==='amnezia' ? 'AmneziaWG' : 'WireGuard (بدون پارامترهای اضافی)';
+    $('modeLabel').textContent = mode==='amnezia' ? 'AmneziaWG' : T('WireGuard (بدون پارامترهای اضافی)');
     saveState();
   }
 
@@ -525,18 +543,18 @@
     if(!bases.length){ files=[]; render(); return; }
     try{
       var p=params(), err=(mode==='wg' ? null : validateParams(p));
-      if(err){ files=[]; setStatus('خطا: '+err,true); render(); return; }
+      if(err){ files=[]; setStatus(T('خطا: ')+err,true); render(); return; }
       files=bases.map(function(b){ return { name:b.name+'.conf', data:buildConf(parseConf(b.text),p,{name:b.name}) }; });
-      setStatus(files.length+' کانفیگ ساخته شد.'+(files.length>1?' (برای دانلود همه، ZIP را بگیرید.)':''));
+      setStatus(files.length+T(' کانفیگ ساخته شد.')+(files.length>1?T(' (برای دانلود همه، ZIP را بگیرید.)'):''));
       render();
-    }catch(e){ files=[]; setStatus('خطا: '+e.message,true); render(); }
+    }catch(e){ files=[]; setStatus(T('خطا: ')+e.message,true); render(); }
   }
 
   // Pull every known AmneziaWG key out of the pasted config. All param fields are
   // cleared first so values from a previous import can never linger.
   function applyImported(silent){
     var list=splitConfigs(val('userConf'));
-    if(!list.length){ if(!silent) toast('هیچ کانفیگ معتبری پیدا نشد.'); return 0; }
+    if(!list.length){ if(!silent) toast(T('هیچ کانفیگ معتبری پیدا نشد.')); return 0; }
     var ex=parseConf(list[0].text).extra || {}, n=0;
     $('jc').value=presets.light.jc; $('jmin').value=presets.light.jmin; $('jmax').value=presets.light.jmax;
     iKeys.concat(shKeys).concat(v3TextKeys).forEach(function(k){ $('adv-'+k).value=''; });
@@ -548,7 +566,7 @@
     v3TextKeys.forEach(function(k){ var v=ex[k.toLowerCase()]; if(v!==undefined){ $('adv-'+k).value=v; n++; $('enableV3').checked=true; } });
     v3BoolKeys.forEach(function(k){ var v=ex[k.toLowerCase()]; if(v!==undefined){ $('adv-'+k).checked=(v==='1'||v==='true'); n++; $('enableV3').checked=true; } });
     if(n) $('preset').value='custom';
-    if(!silent){ if(bases.length) rebuild(); else saveState(); toast(n ? n+' فیلد از کانفیگ استخراج شد.' : 'پارامتر اضافهای در کانفیگ نبود.'); }
+    if(!silent){ if(bases.length) rebuild(); else saveState(); toast(n ? n+T(' فیلد از کانفیگ استخراج شد.') : T('پارامتر اضافهای در کانفیگ نبود.')); }
     return n;
   }
 
@@ -556,7 +574,7 @@
     var list=splitConfigs(val('userConf'));
     bases=list.map(function(x,i){
       var c=parseConf(x.text);
-      if(!c.iface.privatekey || !c.peer.publickey) throw new Error('کانفیگ شمارهٔ '+(i+1)+' فاقد PrivateKey یا PublicKey است.');
+      if(!c.iface.privatekey || !c.peer.publickey) throw new Error(T('کانفیگ شمارهٔ ')+(i+1)+T(' فاقد PrivateKey یا PublicKey است.'));
       return { name:x.name || c.name || ('amnezia-'+(i+1)), text:x.text };
     });
     if(val('userConf')!==lastImportedText){ applyImported(true); lastImportedText=val('userConf'); }
@@ -569,7 +587,7 @@
     return t;
   }
   async function buildWarp(){
-    var btn=$('buildWarp'); btn.disabled=true; setStatus('در حال ساخت...');
+    var btn=$('buildWarp'); btn.disabled=true; setStatus(T('در حال ساخت...'));
     try{
       var name=(val('warpName')||'sevo-awg').replace(/[^A-Za-z0-9_-]/g,'').slice(0,32) || 'sevo-awg';
       var src=$('epSource').value, q='?name='+encodeURIComponent(name), list=[];
@@ -581,18 +599,18 @@
           method:'POST', headers:{'Content-Type':'application/json'},
           body:JSON.stringify({endpoints:list.slice(0,200),name:name}), cache:'no-store'
         }));
-        if(!j.configs || !j.configs.length) throw new Error('هیچ کانفیگی ساخته نشد.');
+        if(!j.configs || !j.configs.length) throw new Error(T('هیچ کانفیگی ساخته نشد.'));
         bases=j.configs.map(function(c){ return {name:c.name, text:c.conf}; });
       }else{
         var custom=val('ep');
         if(custom) q+='&endpoint='+encodeURIComponent(custom);
         var conf=await fetchText('/conf'+q,{cache:'no-store'});
         var c=parseConf(conf);
-        if(!c.iface.privatekey || !c.peer.publickey) throw new Error('کانفیگ پایه نامعتبر است.');
+        if(!c.iface.privatekey || !c.peer.publickey) throw new Error(T('کانفیگ پایه نامعتبر است.'));
         bases=[{name:name, text:conf}];
       }
       rebuild();
-    }catch(e){ bases=[]; files=[]; setStatus('خطا: '+e.message,true); render(); }
+    }catch(e){ bases=[]; files=[]; setStatus(T('خطا: ')+e.message,true); render(); }
     btn.disabled=false;
   }
 
@@ -618,13 +636,13 @@
   }
   function updateShNote(){
     if(source==='warp'){
-      $('shNote').textContent='برای کانفیگ WARP، مقادیر S/H نادیده گرفته میشوند و همان مقادیر استاندارد WireGuard (0 / 1-4) استفاده میشود.';
-      $('v3Note').textContent='سرور WARP از 3.x پشتیبانی نمیکند؛ این پارامترها هم نادیده گرفته میشوند.';
+      $('shNote').textContent=T('برای کانفیگ WARP، مقادیر S/H نادیده گرفته میشوند و همان مقادیر استاندارد WireGuard (0 / 1-4) استفاده میشود.');
+      $('v3Note').textContent=T('سرور WARP از 3.x پشتیبانی نمیکند؛ این پارامترها هم نادیده گرفته میشوند.');
       $('enableSH').disabled=true; $('enableV3').disabled=true;
       $('enableSH').checked=false; $('enableV3').checked=false;
     }else{
-      $('shNote').textContent='فقط در صورتی فعال کنید که سرور شما AmneziaWG باشد؛ در غیر این صورت اتصال برقرار نمیشود.';
-      $('v3Note').textContent='برای AmneziaWG 3.0/3.1 است؛ مقدارها باید با سرور مطابقت داشته باشند.';
+      $('shNote').textContent=T('فقط در صورتی فعال کنید که سرور شما AmneziaWG باشد؛ در غیر این صورت اتصال برقرار نمیشود.');
+      $('v3Note').textContent=T('برای AmneziaWG 3.0/3.1 است؛ مقدارها باید با سرور مطابقت داشته باشند.');
       $('enableSH').disabled=false; $('enableV3').disabled=false;
     }
   }
@@ -656,7 +674,7 @@
     setSource(saved.source);
     setMode(saved.mode);
     refreshEps();
-    if(!bases.length) setStatus('آماده است.');
+    if(!bases.length) setStatus(T('آماده است.'));
   }
 
   /* ---------- actions ---------- */
@@ -671,7 +689,7 @@
     v3TextKeys.forEach(function(k){ $('adv-'+k).value=''; });
     v3BoolKeys.forEach(function(k){ $('adv-'+k).checked=false; });
     rebuild();
-    toast('مقادیر تصادفی اعمال شدند.');
+    toast(T('مقادیر تصادفی اعمال شدند.'));
   }
   function crc(b){
     var t=crc.t,c,i,k,r=-1;
@@ -703,22 +721,22 @@
   }
   async function copyText(){
     var text=$('output').textContent;
-    if(!text){ toast('خروجی خالی است.'); return; }
+    if(!text){ toast(T('خروجی خالی است.')); return; }
     try{ await navigator.clipboard.writeText(text); }
     catch(e){
       var ta=document.createElement('textarea'); ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
       document.body.appendChild(ta); ta.select();
       var ok=false; try{ ok=document.execCommand('copy'); }catch(err){}
       document.body.removeChild(ta);
-      if(!ok){ toast('کپی نبود؛ متن را دستی انتخاب کنید.'); return; }
+      if(!ok){ toast(T('کپی نبود؛ متن را دستی انتخاب کنید.')); return; }
     }
-    toast('کانفیگ کپی شد.');
+    toast(T('کانفیگ کپی شد.'));
   }
   function download(){
-    if(!files.length){ toast('خروجی خالی است.'); return; }
+    if(!files.length){ toast(T('خروجی خالی است.')); return; }
     if(files.length>1) saveBlob(zip(files), $('fileName').textContent);
     else saveBlob(new Blob([files[0].data],{type:'text/plain;charset=utf-8'}), files[0].name);
-    toast('فایل دانلود شد.');
+    toast(T('فایل دانلود شد.'));
   }
   function reset(){
     allIds.forEach(function(id){ var el=$(id); if(el) el.value = defaults[id]!=null ? String(defaults[id]) : ''; });
@@ -728,8 +746,22 @@
     lastImportedText='';
     try{ localStorage.removeItem(STORE); }catch(e){}
     setSource('user'); setMode('amnezia');
-    bases=[]; files=[]; render(); setStatus('فیلدها پاک شدند.');
-    toast('فیلدها پاک شدند.');
+    bases=[]; files=[]; render(); setStatus(T('فیلدها پاک شدند.'));
+    toast(T('فیلدها پاک شدند.'));
+  }
+
+  /* ---------- language ---------- */
+  function setLang(next){
+    lang = next==='fa' ? 'fa' : 'en';
+    document.body.classList.toggle('lang-fa', lang==='fa');
+    document.documentElement.lang = lang;
+    $('lang-en').classList.toggle('on', lang==='en');
+    $('lang-fa').classList.toggle('on', lang==='fa');
+    $('lang-en').setAttribute('aria-pressed', String(lang==='en'));
+    $('lang-fa').setAttribute('aria-pressed', String(lang==='fa'));
+    try{ localStorage.setItem('awg-lang', lang); }catch(e){}
+    updateShNote();
+    if(bases.length) rebuild(); else setStatus(T('آماده است.'));
   }
 
   /* ---------- events ---------- */
@@ -750,19 +782,19 @@
   $('src-user').addEventListener('click',function(){ setSource('user'); });
   $('src-warp').addEventListener('click',function(){ setSource('warp'); });
   $('buildUser').addEventListener('click',function(){
-    try{ buildUser(); }catch(e){ bases=[]; files=[]; setStatus('خطا: '+e.message,true); render(); }
+    try{ buildUser(); }catch(e){ bases=[]; files=[]; setStatus(T('خطا: ')+e.message,true); render(); }
   });
   $('parseUser').addEventListener('click',function(){
-    try{ applyImported(false); lastImportedText=val('userConf'); }catch(e){ setStatus('خطا: '+e.message,true); }
+    try{ applyImported(false); lastImportedText=val('userConf'); }catch(e){ setStatus(T('خطا: ')+e.message,true); }
   });
   $('buildWarp').addEventListener('click',buildWarp);
   $('saveEps').addEventListener('click',function(){
     var seen={},all=[];
     parseEps($('eps').value).forEach(function(e){ if(!seen[e]){ seen[e]=1; all.push(e); } });
-    if(!all.length){ $('epsStatus').className='hint warning'; $('epsStatus').textContent='هیچ Endpoint معتبری پیدا نشد.'; return; }
-    storeEndpoints(all); refreshEps(); $('epsStatus').className='hint'; toast(all.length+' Endpoint ذخیره شد.');
+    if(!all.length){ $('epsStatus').className='hint warning'; $('epsStatus').textContent=T('هیچ Endpoint معتبری پیدا نشد.'); return; }
+    storeEndpoints(all); refreshEps(); $('epsStatus').className='hint'; toast(all.length+T(' Endpoint ذخیره شد.'));
   });
-  $('clearEps').addEventListener('click',function(){ storeEndpoints([]); refreshEps(); toast('لیست Endpoint پاک شد.'); });
+  $('clearEps').addEventListener('click',function(){ storeEndpoints([]); refreshEps(); toast(T('لیست Endpoint پاک شد.')); });
   $('randomize').addEventListener('click',randomize);
   $('copy').addEventListener('click',copyText);
   $('download').addEventListener('click',download);
@@ -785,8 +817,13 @@
   wireTabs(['src-user','src-warp'],function(id){ setSource(id==='src-warp'?'warp':'user'); });
   wireTabs(['tab-amnezia','tab-wg'],function(id){ setMode(id==='tab-wg'?'wg':'amnezia'); });
 
+  $('lang-en').addEventListener('click',function(){ setLang('en'); });
+  $('lang-fa').addEventListener('click',function(){ setLang('fa'); });
+
   load();
   render();
+  var savedLang='en'; try{ savedLang=localStorage.getItem('awg-lang')||'en'; }catch(e){}
+  setLang(savedLang);
 })();
 </script>
 </body>

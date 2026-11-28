@@ -8,7 +8,11 @@
     "build": "next build",
     "start": "next start",
     "deploy": "vercel --prod",
-    "build:ui": "node scripts/build-ui.mjs"
+    "deploy:vercel": "vercel --prod",
+    "deploy:worker": "npx wrangler deploy",
+    "deploy:railway": "npx @railway/cli up",
+    "build:ui": "node scripts/build-ui.mjs",
+    "build:worker": "node scripts/build-worker.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",
