@@ -158,44 +158,44 @@ Logs: Vercel dashboard → **Logs** / `npx vercel logs`; Railway dashboard logs;
 
 # نسخهٔ فارسی
 
-ساخت کانفیگ **Cloudflare WARP** بهصورت **WireGuard** یا **AmneziaWG** و دیپلوی آن روی **Vercel**، **Railway** یا **Cloudflare Workers**. پنل وب دارای دو نسخهٔ کامل زبانی است: **انگلیسی** (پیشفرض) و **فارسی**. با دکمهٔ `EN` / `FA` بالای صفحه، کل صفحه جابجا میشود؛ دو زبان همزمان نمایش داده نمیشوند.
+ساخت کانفیگ **Cloudflare WARP** به‌صورت **WireGuard** یا **AmneziaWG** و دپلوی آن روی **Vercel**، **Railway** یا **Cloudflare Workers**. پنل وب دارای دو نسخهٔ کامل زبانی است: **انگلیسی** (پیش‌فرض) و **فارسی**. با دکمهٔ `EN` / `FA` بالای صفحه، کل صفحه جابه‌جا می‌شود؛ دو زبان هم‌زمان نمایش داده نمی‌شوند.
 
 ## امکانات
 
-- رابط کاربری واکنشگرا با سوئیچ کامل `EN` / `FA`.
+- رابط کاربری واکنش‌گرا با سوئیچ کامل `EN` / `FA`.
 - صفحهٔ واحد `/amnezia` با دو منبع: چسباندن کانفیگ(های) وایرگارد خودتان، یا ساخت اکانت WARP تازه روی سرور.
 - دو حالت خروجی: **AmneziaWG** و **WireGuard** ساده.
 - منابع Endpoint: لیست عمومی تصادفی، IPv4/IPv6 پیشنهادی و لیست شخصی (localStorage مشترک با کلید `warp_my_endpoints`).
-- ساخت دستهای تا ۲۰۰ Endpoint و دانلود یک فایل ZIP.
-- پارامترهای AmneziaWG: پریستهای Junk سبک/متوسط/سنگین، مقادیر دلخواه یا تصادفی، `I1–I5`، `S1–S4`، `H1–H4` و پارامترهای 3.0/3.1.
-- اعتبارسنجی دامنهها (`Jmin ≤ Jmax`، `S1+56 ≠ S2`، عدم همپوشانی H، طول کلید و بازههای timing).
-- کلید خصوصی و متن کانفیگ در localStorage ذخیره نمیشوند؛ فقط تنظیمات فرم نگه داشته میشود.
-- ساخت کلید X25519 با WebCrypto بومی (بدون کتابخانهٔ خارجی)، پاسخهای `no-store` و CSP سختگیرانه.
+- ساخت دسته‌های تا ۲۰۰ Endpoint و دانلود یک فایل ZIP.
+- پارامتر‌های AmneziaWG: پریست‌های Junk سبک/متوسط/سنگین، مقادیر دلخواه یا تصادفی، `I1–I5`، `S1–S4`، `H1–H4` و پارامتر‌های 3.0/3.1.
+- اعتبارسنجی دامنه‌ها (`Jmin ≤ Jmax`، `S1+56 ≠ S2`، عدم هم‌پوشانی H، طول کلید و بازه‌های timing).
+- کلید خصوصی و متن کانفیگ در localStorage ذخیره نمی‌شوند؛ فقط تنظیمات فرم نگه داشته می‌شود.
+- ساخت کلید X25519 با WebCrypto بومی (بدون کتابخانهٔ خارجی)، پاسخ‌های `no-store` و CSP سختگیرانه.
 
 ## ساختار پروژه
 
 ```
 app/[[...path]]/route.js   مسیر catch-all نکست (Edge Runtime) -> ورکر
 app/layout.js              متادیتا
-src/index.js               منطق اصلی: کلیدها، ثبت WARP، مسیرهای API
+src/index.js               منطق اصلی: کلید‌ها، ثبت WARP، مسیر‌های API
 src/ui.js                  HTML صفحهٔ WireGuard
 src/amnezia.html           منبع قابل ویرایش صفحهٔ AmneziaWG
-src/amnezia.js             خروجی ساختهشده (دستی ویرایش نشود)
+src/amnezia.js             خروجی ساخته‌شده (دستی ویرایش نشود)
 scripts/build-ui.mjs       بازسازی src/amnezia.js
 scripts/build-worker.mjs   ساخت dist/worker.js
 dist/worker.js             باینری تکفایلی Cloudflare Worker
 vercel.json                تنظیمات Vercel
 railway.json               تنظیمات Railway
 wrangler.toml              تنظیمات Cloudflare Worker
-.env.example               الگوی متغیرهای محیطی
+.env.example               الگوی متغیر‌های محیطی
 ```
 
 پس از ویرایش منابع: `npm run build:ui && npm run build:worker`.
 
-## دیپلوی
+## دپلوی
 
 ### Vercel
-مخزن گیت هاب را در Vercel ایمپورت کنید (Next.js خودکار شناسایی میشود) یا:
+مخزن گیت‌هاب را در Vercel ایمپورت کنید (Next.js خودکار شناسایی می‌شود) یا:
 
 ```bash
 npm install
@@ -206,7 +206,7 @@ npm run deploy:vercel
 ریجن در `vercel.json` برابر `iad1` است؛ در صورت خطای `403`/`429` آن را تغییر دهید.
 
 ### Railway
-فایل `railway.json` از Nixpacks و `npm start` استفاده میکند؛ Railway بهطور خودکار `PORT` را تزریق میکند.
+فایل `railway.json` از Nixpacks و `npm start` استفاده می‌کند؛ Railway به‌طور خودکار `PORT` را تزریق می‌کند.
 
 ```bash
 npm install -g @railway/cli
@@ -218,7 +218,7 @@ npm run deploy:railway
 یا از داشبورد Railway: **New Project → Deploy from GitHub repo** و مخزن را انتخاب کنید.
 
 ### Cloudflare Workers
-فایل `dist/worker.js` یک Worker تکفایلی ES module است و `wrangler.toml` به آن اشاره میکند.
+فایل `dist/worker.js` یک Worker تکفایلی ES module است و `wrangler.toml` به آن اشاره می‌کند.
 
 ```bash
 npm run build:worker
@@ -228,10 +228,10 @@ npm run deploy:worker
 
 در صورت نیاز `compatibility_flags = ["nodejs_compat"]` را به `wrangler.toml` اضافه کنید.
 
-> Vercel و Railway کد `src/index.js` را از طریق Next.js اجرا میکنند؛ Workers از `dist/worker.js` استفاده میکند. آنها را با `npm run build:worker` همگام نگه دارید.
+> Vercel و Railway کد `src/index.js` را از طریق Next.js اجرا میکنند؛ Workers از `dist/worker.js` استفاده می‌کند. آن‌ها را با `npm run build:worker` همگام نگه دارید.
 
-### متغیرهای محیطی
-برای اجرای برنامه نیازی به متغیر محیطی نیست. فایل `.env.example` متغیرهای اختیاری CLIها (`VERCEL_TOKEN`، `CLOUDFLARE_API_TOKEN`، `CLOUDFLARE_ACCOUNT_ID`، `RAILWAY_TOKEN`) و `PORT` محلی را فهرست میکند. آن را کپی کرده و هرگز فایل `.env` واقعی را کامیت نکنید.
+### متغیر‌های محیطی
+برای اجرای برنامه نیازی به متغیر محیطی نیست. فایل `.env.example` متغیر‌های اختیاری CLI‌ها (`VERCEL_TOKEN`، `CLOUDFLARE_API_TOKEN`، `CLOUDFLARE_ACCOUNT_ID`، `RAILWAY_TOKEN`) و `PORT` محلی را فهرست می‌کند. آن را کپی کرده و هرگز فایل `.env` واقعی را کامیت نکنید.
 
 ## اجرای محلی
 
@@ -246,9 +246,9 @@ npm run build
 ## طرز استفاده
 
 1. مسیر `/` برای WireGuard ساده و `/amnezia` برای صفحهٔ واحد سازنده است.
-2. در `/amnezia` یکی از دو منبع را انتخاب کنید: «وایرگارد من» (چسباندن کانفیگها و استخراج پارامترها) یا «وایرگارد ساختهشده با WARP» (کلید تازه و منبع Endpoint).
-3. پارامترهای Junk را تنظیم کرده، در صورت پشتیبانی سرور بخشهای پیشرفته را فعال و کانفیگ را بسازید.
-4. خروجی را کپی یا بهصورت `.conf` / `.zip` دانلود کنید.
+2. در `/amnezia` یکی از دو منبع را انتخاب کنید: «وایرگارد من» (چسباندن کانفیگ‌ها و استخراج پارامتر‌ها) یا «وایرگارد ساخته‌شده با WARP» (کلید تازه و منبع Endpoint).
+3. پارامتر‌های Junk را تنظیم کرده، در صورت پشتیبانی سرور بخش‌های پیشرفته را فعال و کانفیگ را بسازید.
+4. خروجی را کپی یا به‌صورت `.conf` / `.zip` دانلود کنید.
 
 | حالت | Jc / Jmin / Jmax |
 |------|------------------|
@@ -257,12 +257,12 @@ npm run build
 | سنگین | 10 / 80 / 1000 |
 | دلخواه | مقادیر معتبر یا **مقادیر تصادفی** (Jc 3–10، Jmin 40–80) |
 
-> Jc تعداد پکت است؛ Jmin/Jmax اندازه به بایتاند و باید `Jmin ≤ Jmax` باشند (نه `Jmin ≤ Jc`). سرور WARP معمولی است، بنابراین S/H و 3.x در حالت WARP نادیده گرفته میشوند.
+> Jc تعداد پکت است؛ Jmin/Jmax اندازه‌هایی به بایت‌اند و باید `Jmin ≤ Jmax` باشند (نه `Jmin ≤ Jc`). سرور WARP معمولی است، بنابراین S/H و 3.x در حالت WARP نادیده گرفته می‌شوند.
 
-> MTU پیشفرض **۱۳۸۰** است و در صورت نیاز تا **۱۴۲۰** قابل افزایش است.
+> MTU پیش‌فرض **۱۳۸۰** است و در صورت نیاز تا **۱۴۲۰** قابل افزایش است.
 
-### Endpointهای شخصی
-خروجی اسکنر را بچسبانید (متن اضافی مانند پینگ نادیده گرفته میشود و تکراریها حذف میشوند):
+### Endpoint‌های شخصی
+خروجی اسکنر را بچسبانید (متن اضافی مانند پینگ نادیده گرفته می‌شود و تکراری‌ها حذف می‌شوند):
 
 ```
 162.159.192.1:2408
@@ -270,9 +270,9 @@ npm run build
 [2606:4700:d0::1]:2408
 ```
 
-ذخیره کنید، منبع «لیست من» را انتخاب و بسازید. برای هر Endpoint یک کانفیگ ساخته میشود (`sevo-wg-1`، `sevo-wg-2`، ...) با یک اکانت WARP واحد. حداکثر ۲۰۰ Endpoint در هر درخواست. لیست فقط در مرورگر شماست.
+ذخیره کنید، منبع «لیست من» را انتخاب و بسازید. برای هر Endpoint یک کانفیگ ساخته می‌شود (`sevo-wg-1`، `sevo-wg-2`، ...) با یک اکانت WARP واحد. حداکثر ۲۰۰ Endpoint در هر درخواست. لیست فقط در مرورگر شماست.
 
-## مسیرهای API
+## مسیر‌های API
 
 | مسیر | متد | توضیح |
 |------|-----|-------|
@@ -285,15 +285,15 @@ npm run build
 | `/batch` | POST | `{"endpoints":["ip:port",...],"name":"sevo-wg"}` |
 | `/help` | GET | راهنما (انگلیسی سپس فارسی) |
 
-پارامترهای اختیاری: `?endpoint=IP:PORT` و `?name=NAME`.
+پارامتر‌های اختیاری: `?endpoint=IP:PORT` و `?name=NAME`.
 
 ## عیب‌یابی
 
-| پیام | علت / راهحل |
+| پیام | علت / راه‌حل |
 |------|-------------|
 | `Key generation failed` | WebCrypto X25519 در محیط اجرا موجود نیست؛ خط `export const runtime = 'edge'` را حذف کنید. |
 | `WARP registration failed: HTTP 403/429` | محدودیت کلودفلیر؛ صبر کنید یا ریجن Vercel را عوض کنید. |
 | `WARP registration failed: HTTP 404` | نسخهٔ API تغییر کرده؛ `WARP_REG_URL` را آپدیت کنید. |
 | `TimeoutError` | `UPSTREAM_TIMEOUT_MS` را افزایش دهید. |
 
-لاگها: داشبورد Vercel / Railway، یا `wrangler tail` برای Workers.
+لاگ‌ها: داشبورد Vercel / Railway، یا `wrangler tail` برای Workers.

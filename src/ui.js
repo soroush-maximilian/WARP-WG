@@ -54,7 +54,7 @@ body.lang-fa .tr .fa{display:inline}
   </div>
 </div>
 <nav class="tabs"><a class="on" href="/">WireGuard</a><a href="/amnezia">AmneziaWG</a></nav>
-<p class="tip"><span class="tr"><span class="en">If your ISP blocks regular WireGuard, go to the <a href="/amnezia">AmneziaWG</a> tab; that config is obfuscated and only works with Amnezia clients.</span><span class="fa" lang="fa" dir="rtl">اگر اپراتور شما اتصال WireGuard معمولی را مسدود میکند، به تب <a href="/amnezia">AmneziaWG</a> بروید؛ آن کانفیگ مبهمسازی شده است و فقط با کلاینت Amnezia کار میکند.</span></span></p>
+<p class="tip"><span class="tr"><span class="en">If your ISP blocks regular WireGuard, go to the <a href="/amnezia">AmneziaWG</a> tab; that config is obfuscated and only works with Amnezia clients.</span><span class="fa" lang="fa" dir="rtl">اگر اپراتور شما اتصال WireGuard معمولی را مسدود می‌کند، به تب <a href="/amnezia">AmneziaWG</a> بروید؛ آن کانفیگ مبهم‌سازی شده است و فقط با کلاینت Amnezia کار می‌کند.</span></span></p>
 <p class="tip"><span class="tr"><span class="en">To find a good endpoint for your network, use the <a href="https://github.com/soroush-maximilian/warp-endpoint-scanner" target="_blank" rel="noopener noreferrer">WARP endpoint scanner</a>.</span><span class="fa" lang="fa" dir="rtl">برای پیدا کردن Endpoint مناسب اینترنت خودتان، از <a href="https://github.com/soroush-maximilian/warp-endpoint-scanner" target="_blank" rel="noopener noreferrer">اسکنر Endpoint وارپ</a> استفاده کنید.</span></span></p>
 
 <section class="card">
@@ -64,7 +64,7 @@ body.lang-fa .tr .fa{display:inline}
 <option value="public" data-en="Public list (one random config)" data-fa="لیست عمومی (یک کانفیگ با Endpoint تصادفی)">Public list (one random config)</option>
 <option value="ipv4-recommended" data-en="Recommended IPv4 (one config per endpoint)" data-fa="IPv4 پیشنهادی (یک کانفیگ برای هر Endpoint)">Recommended IPv4 (one config per endpoint)</option>
 <option value="ipv6-recommended" data-en="Recommended IPv6 (one config per endpoint)" data-fa="IPv6 پیشنهادی (یک کانفیگ برای هر Endpoint)">Recommended IPv6 (one config per endpoint)</option>
-<option value="mine" data-en="My list (one config per saved endpoint)" data-fa="لیست من (یک کانفیگ برای هر Endpoint ذخیرهشده)">My list (one config per saved endpoint)</option>
+<option value="mine" data-en="My list (one config per saved endpoint)" data-fa="لیست من (یک کانفیگ برای هر Endpoint ذخیره‌شده)">My list (one config per saved endpoint)</option>
 </select>
 <label for="fmt"><span class="tr"><span class="en">Client</span><span class="fa" lang="fa" dir="rtl">کلاینت</span></span></label>
 <select id="fmt" aria-label="Client">
@@ -77,7 +77,7 @@ body.lang-fa .tr .fa{display:inline}
 <div class="row"><button class="big" id="gen"><span class="tr"><span class="en">Generate new config</span><span class="fa" lang="fa" dir="rtl">ساخت کانفیگ جدید</span></span></button></div>
 <div class="st" id="st1"></div>
 <label for="out"><span class="tr"><span class="en">Output</span><span class="fa" lang="fa" dir="rtl">خروجی</span></span></label>
-<textarea id="out" readonly data-ph-en="Result appears here" data-ph-fa="نتیجه اینجا نمایش داده میشود" placeholder="Result appears here"></textarea>
+<textarea id="out" readonly data-ph-en="Result appears here" data-ph-fa="نتیجه اینجا نمایش داده می‌شود" placeholder="Result appears here"></textarea>
 <div class="row">
 <button class="sec" id="copy"><span class="tr"><span class="en">Copy</span><span class="fa" lang="fa" dir="rtl">کپی</span></span></button>
 <button class="sec" id="dl"><span class="tr"><span class="en">Download</span><span class="fa" lang="fa" dir="rtl">دانلود</span></span></button>
@@ -88,9 +88,9 @@ body.lang-fa .tr .fa{display:inline}
 <summary><span class="tr"><span class="en">More settings (custom endpoints and name)</span><span class="fa" lang="fa" dir="rtl">تنظیمات بیشتر (Endpoint شخصی و نام)</span></span></summary>
 <label for="name"><span class="tr"><span class="en">Config name</span><span class="fa" lang="fa" dir="rtl">نام کانفیگ</span></span></label>
 <input id="name" value="sevo-wg" maxlength="32" spellcheck="false" autocapitalize="off" autocomplete="off">
-<label for="eps"><span class="tr"><span class="en">My endpoints (scanner output, one <bdi dir="ltr">IP:PORT</bdi> per line)</span><span class="fa" lang="fa" dir="rtl">Endpointهای من (خروجی اسکنر؛ هر خط <bdi dir="ltr">IP:PORT</bdi>)</span></span></label>
+<label for="eps"><span class="tr"><span class="en">My endpoints (scanner output, one <bdi dir="ltr">IP:PORT</bdi> per line)</span><span class="fa" lang="fa" dir="rtl">Endpoint‌های من (خروجی اسکنر؛ هر خط <bdi dir="ltr">IP:PORT</bdi>)</span></span></label>
 <textarea id="eps" data-ph-en="162.159.192.1:2408&#10;188.114.97.5:864 ping 45ms&#10;[2606:4700:d0::1]:2408" data-ph-fa="162.159.192.1:2408&#10;188.114.97.5:864 ping 45ms&#10;[2606:4700:d0::1]:2408" placeholder="162.159.192.1:2408&#10;188.114.97.5:864 ping 45ms&#10;[2606:4700:d0::1]:2408" spellcheck="false"></textarea>
-<div class="hint"><span class="tr"><span class="en">Extra text such as ping is ignored. The list is stored only in your browser.</span><span class="fa" lang="fa" dir="rtl">متن اضافه مثل پینگ نادیده گرفته میشود. ذخیرهسازی فقط در مرورگر شما انجام میشود.</span></span></div>
+<div class="hint"><span class="tr"><span class="en">Extra text such as ping is ignored. The list is stored only in your browser.</span><span class="fa" lang="fa" dir="rtl">متن اضافه مثل پینگ نادیده گرفته می‌شود. ذخیره‌سازی فقط در مرورگر شما انجام می‌شود.</span></span></div>
 <div class="row">
 <button id="save"><span class="tr"><span class="en">Add &amp; save</span><span class="fa" lang="fa" dir="rtl">افزودن و ذخیره</span></span></button>
 <button class="sec" id="clear"><span class="tr"><span class="en">Clear</span><span class="fa" lang="fa" dir="rtl">پاک کردن</span></span></button>
@@ -104,7 +104,7 @@ body.lang-fa .tr .fa{display:inline}
 (function(){
 var $=function(i){return document.getElementById(i)};
 var lang='en';
-var DICT={' Endpoint ذخیره شده است.': ' endpoint(s) saved.', 'هیچ Endpoint معتبری پیدا نشد.': 'No valid endpoint found.', 'ذخیره شد: ': 'Saved: ', ' Endpoint معتبر.': ' valid endpoint(s).', 'لیست شما خالی است. ابتدا Endpoint اضافه کنید.': 'Your list is empty. Add an endpoint first.', 'در حال ساخت...': 'Building...', ' کانفیگ ساخته شد (': ' config(s) built (', ' تا ': ' to ', 'آماده شد.': 'Ready.', 'خطا: ': 'Error: ', 'کپی شد.': 'Copied.', 'لینک را کپی کنید و در برنامه از مسیر «افزودن از کلیپ‌بورد» وارد کنید.': 'Copy the link and import it in the app via "Add from clipboard".', 'فایل را دانلود و در برنامه‌ی WireGuard با «Import from file» وارد کنید.': 'Download the file and import it in WireGuard via "Import from file".', 'فقط برای توسعه‌دهندگان و ابزارهای دیگر.': 'For developers and other tools only.', 'پاسخ خام کلودفلیر؛ برای استفاده‌ی عادی لازم نیست.': 'Raw Cloudflare response; not needed for normal use.'};
+var DICT={' Endpoint ذخیره شده است.': ' endpoint(s) saved.', 'هیچ Endpoint معتبری پیدا نشد.': 'No valid endpoint found.', 'ذخیره شد: ': 'Saved: ', ' Endpoint معتبر.': ' valid endpoint(s).', 'لیست شما خالی است. ابتدا Endpoint اضافه کنید.': 'Your list is empty. Add an endpoint first.', 'در حال ساخت...': 'Building...', ' کانفیگ ساخته شد (': ' config(s) built (', ' تا ': ' to ', 'آماده شد.': 'Ready.', 'خطا: ': 'Error: ', 'کپی شد.': 'Copied.', 'لینک را کپی کنید و در برنامه از مسیر «افزودن از کلیپ‌بورد» وارد کنید.': 'Copy the link and import it in the app via "Add from clipboard".', 'فایل را دانلود و در برنامه‌ی WireGuard با «Import from file» وارد کنید.': 'Download the file and import it in WireGuard via "Import from file".', 'فقط برای توسعه‌دهندگان و ابزار‌های دیگر.': 'For developers and other tools only.', 'پاسخ خام کلودفلیر؛ برای استفاده‌ی عادی لازم نیست.': 'Raw Cloudflare response; not needed for normal use.'};
 function T(s){return lang==='fa'?s:(DICT[s]!==undefined?DICT[s]:s)}
 var KEY='warp_my_endpoints',NL=String.fromCharCode(10),files=[];
 var IPV4_RECOMMENDED=['8.6.112.25:1701','8.6.112.25:891','8.6.112.172:1701','8.6.112.172:891'];
@@ -189,7 +189,7 @@ $('dl').onclick=function(){
   if(files.length>1)save(zip(files),nm+'.zip');
   else save(new Blob([v],{type:'text/plain'}),(files.length?files[0].name:nm+'.'+ext[$('fmt').value]));
 };
-var H={v2ray:['Copy the link and import it in the app via "Add from clipboard".',"لینک را کپی کنید و در برنامه از مسیر «افزودن از کلیپ‌بورد» وارد کنید."],conf:['Download the file and import it in WireGuard via "Import from file".',"فایل را دانلود و در برنامه‌ی WireGuard با «Import from file» وارد کنید."],raw:['For developers and other tools only.',"فقط برای توسعه‌دهندگان و ابزارهای دیگر."],full:['Raw Cloudflare response; not needed for normal use.',"پاسخ خام کلودفلیر؛ برای استفاده‌ی عادی لازم نیست."]};
+var H={v2ray:['Copy the link and import it in the app via "Add from clipboard".',"لینک را کپی کنید و در برنامه از مسیر «افزودن از کلیپ‌بورد» وارد کنید."],conf:['Download the file and import it in WireGuard via "Import from file".',"فایل را دانلود و در برنامه‌ی WireGuard با «Import from file» وارد کنید."],raw:['For developers and other tools only.',"فقط برای توسعه‌دهندگان و ابزار‌های دیگر."],full:['Raw Cloudflare response; not needed for normal use.',"پاسخ خام کلودفلیر؛ برای استفاده‌ی عادی لازم نیست."]};
 function hint(){var v=H[$('fmt').value];$('hint').textContent=lang==='fa'?v[1]:v[0]}
 $('fmt').onchange=hint;
 function setLang(next){
