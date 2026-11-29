@@ -137,11 +137,13 @@
             <div class="field">
               <label for="userConf"><span class="tr"><span class="en">WireGuard config(s)</span><span class="fa" lang="fa" dir="rtl">کانفیگ(های) WireGuard</span></span></label>
               <textarea id="userConf" class="control" dir="ltr" spellcheck="false" autocomplete="off" placeholder="[Interface]&#10;PrivateKey = ...&#10;Address = 10.0.0.2/32&#10;[Peer]&#10;PublicKey = ...&#10;Endpoint = 162.159.192.1:2408"></textarea>
-              <div class="hint"><span class="tr"><span class="en">Paste several configs back to back; each becomes a separate file. Lines like <span dir="ltr"># ===== name.conf =====</span> act as separators and file names. Existing Amnezia parameters are extracted too.</span><span class="fa" lang="fa" dir="rtl">چند کانفیگ را پشت سر هم بچسبانید؛ هر کانفیگ جداگانه ساخته می‌شود. خطوطی مانند <span dir="ltr"># ===== name.conf =====</span> جداکننده و نام فایل‌اند. پارامتر‌های Amnezia موجود هم استخراج می‌شوند.</span></span></div>
+              <div class="hint"><span class="tr"><span class="en">Paste several configs back to back, or upload one or more <span dir="ltr">.conf</span> files from your phone; each becomes a separate file. Lines like <span dir="ltr"># ===== name.conf =====</span> act as separators and file names. Existing Amnezia parameters are extracted too.</span><span class="fa" lang="fa" dir="rtl">چند کانفیگ را پشت سر هم بچسبانید یا چند فایل <span dir="ltr">.conf</span> را از گوشی آپلود کنید؛ هر کانفیگ جداگانه ساخته می‌شود. خطوطی مانند <span dir="ltr"># ===== name.conf =====</span> جداکننده و نام فایل‌اند. پارامتر‌های Amnezia موجود هم استخراج می‌شوند.</span></span></div>
             </div>
             <div class="row">
               <button id="parseUser" class="btn btn-sm" type="button"><span class="tr"><span class="en">Extract fields</span><span class="fa" lang="fa" dir="rtl">استخراج فیلد‌ها از کانفیگ</span></span></button>
               <button id="buildUser" class="btn btn-primary" type="button"><span class="tr"><span class="en">Build from my config</span><span class="fa" lang="fa" dir="rtl">ساخت از کانفیگ من</span></span></button>
+              <button id="uploadConf" class="btn btn-sm" type="button"><span class="tr"><span class="en">Upload .conf files</span><span class="fa" lang="fa" dir="rtl">آپلود فایل‌های .conf</span></span></button>
+              <input id="confFiles" type="file" accept=".conf,.txt,text/plain" multiple hidden>
             </div>
           </div>
 
@@ -273,6 +275,10 @@
   var $ = function(id){ return document.getElementById(id); };
   var lang = 'en';
   var DICT = {' Endpoint ذخیره شده است (با صفحهٔ WireGuard مشترک).': ' endpoint(s) saved (shared with the WireGuard page).', 'هیچ Endpoint ذخیره‌ای وجود ندارد.': 'No saved endpoints.', ' باید عدد صحیح باشد.': ' must be an integer.', ' باید بین ': ' must be between ', ' و ': ' and ', ' باشد.': '.', 'Jmax باید بزرگتر از Jmin باشد.': 'Jmax must be greater than Jmin.', 'الگوی CPS نامعتبر است. برچسب‌های مجاز: <b 0x...>، <r N>، <t>، <c>، <wt N>.': 'Invalid CPS pattern. Allowed tags: <b 0x...>, <r N>, <t>, <c>, <wt N>.', 'S1+56 نباید برابر S2 باشد (دو handshake هم‌اندازه می‌شوند).': 'S1+56 must not equal S2 (both handshakes would have the same size).', 'مقدار ': 'Value ', ' باید عدد یا بازه‌ای معتبر (1-65535) باشد.': ' must be a number or a valid range (1-65535).', 'بازه‌های H نباید هم‌پوشانی داشته باشند (': 'H ranges must not overlap (', 'HeaderProtectionKey باید کلید base64 طول ۳۲ بایت باشد.': 'HeaderProtectionKey must be a 32-byte base64 key.', 'HeaderProtectionKey باید دقیقاً ۳۲ بایت باشد.': 'HeaderProtectionKey must be exactly 32 bytes.', 'HeaderProtectionKey معتبر نیست.': 'HeaderProtectionKey is invalid.', 'ContentPaddingAddition باید 0-64 یا بازه‌ای در این محدوده باشد.': 'ContentPaddingAddition must be 0-64 or a range within it.', ' باید عدد یا بازه باشد.': ' must be a number or range.', 'هر RekeyAfterTime باید کوچکتر از هر RejectAfterTime باشد.': 'Every RekeyAfterTime must be smaller than every RejectAfterTime.', 'WireGuard (بدون پارامتر‌های اضافی)': 'WireGuard (no extra parameters)', 'خطا: ': 'Error: ', ' کانفیگ ساخته شد.': ' config(s) built.', ' (برای دانلود همه، ZIP را بگیرید.)': ' (Use Download to get them all as a ZIP.)', 'هیچ کانفیگ معتبری پیدا نشد.': 'No valid config found.', ' فیلد از کانفیگ استخراج شد.': ' fields extracted from the config.', 'پارامتر اضافه‌ای در کانفیگ نبود.': 'No extra parameters found in the config.', 'کانفیگ شمارهٔ ': 'Config #', ' فاقد PrivateKey یا PublicKey است.': ' is missing PrivateKey or PublicKey.', 'در حال ساخت...': 'Building...', 'هیچ کانفیگی ساخته نشد.': 'No configs were generated.', 'کانفیگ پایه نامعتبر است.': 'Base config is invalid.', 'برای کانفیگ WARP، مقادیر S/H نادیده گرفته می‌شوند و همان مقادیر استاندارد WireGuard (0 / 1-4) استفاده می‌شود.': 'For WARP configs, S/H are ignored; standard WireGuard values (0 / 1-4) are used.', 'سرور WARP از 3.x پشتیبانی نمی‌کند؛ این پارامتر‌ها هم نادیده گرفته می‌شوند.': 'WARP servers do not support 3.x; these parameters are ignored too.', 'فقط در صورتی فعال کنید که سرور شما AmneziaWG باشد؛ در غیر این صورت اتصال برقرار نمی‌شود.': 'Enable only if your server is AmneziaWG; otherwise the connection will fail.', 'برای AmneziaWG 3.0/3.1 است؛ مقدار‌ها باید با سرور مطابقت داشته باشند.': 'For AmneziaWG 3.0/3.1; values must match the server.', 'آماده است.': 'Ready.', 'مقادیر تصادفی اعمال شدند.': 'Random values applied.', 'خروجی خالی است.': 'Output is empty.', 'کپی نشد؛ متن را دستی انتخاب کنید.': 'Could not copy; select the text manually.', 'کانفیگ کپی شد.': 'Config copied.', 'فایل دانلود شد.': 'File downloaded.', 'فیلد‌ها پاک شدند.': 'Fields cleared.', 'هیچ Endpoint معتبری پیدا نشد.': 'No valid endpoint found.', ' Endpoint ذخیره شد.': ' endpoints saved.', 'لیست Endpoint پاک شد.': 'Endpoint list cleared.'};
+  DICT['آپلود فایل‌های .conf'] = 'Upload .conf files';
+  DICT[' فایل کانفیگ بارگذاری شد.'] = ' config file(s) loaded.';
+  DICT['هیچ فایل معتبری پیدا نشد.'] = 'No valid file found.';
+  DICT['استخراج فیلد‌ها انجام شد.'] = 'Fields extracted.';
   function T(s){ return lang==='fa' ? s : (DICT[s]!==undefined ? DICT[s] : s); }
   var NL = '\n';
   var EP_KEY = 'warp_my_endpoints';
@@ -555,7 +561,8 @@
   function applyImported(silent){
     var list=splitConfigs(val('userConf'));
     if(!list.length){ if(!silent) toast(T('هیچ کانفیگ معتبری پیدا نشد.')); return 0; }
-    var ex=parseConf(list[0].text).extra || {}, n=0;
+    var ex={}, n=0;
+    list.forEach(function(x){ var e=parseConf(x.text).extra || {}; Object.keys(e).forEach(function(k){ if(e[k]!==undefined && e[k]!=='') ex[k]=e[k]; }); });
     $('jc').value=presets.light.jc; $('jmin').value=presets.light.jmin; $('jmax').value=presets.light.jmax;
     iKeys.concat(shKeys).concat(v3TextKeys).forEach(function(k){ $('adv-'+k).value=''; });
     $('enableI').checked=false; $('enableSH').checked=false; $('enableV3').checked=false;
@@ -791,6 +798,28 @@
   });
   $('parseUser').addEventListener('click',function(){
     try{ applyImported(false); lastImportedText=val('userConf'); }catch(e){ setStatus(T('خطا: ')+e.message,true); }
+  });
+  $('uploadConf').addEventListener('click',function(){ $('confFiles').click(); });
+  $('confFiles').addEventListener('change',async function(){
+    var files=Array.prototype.slice.call(this.files||[]).filter(function(f){ return /\.(conf|txt)$/i.test(f.name); });
+    if(!files.length){ toast(T('هیچ فایل معتبری پیدا نشد.')); return; }
+    try{
+      var parts=[];
+      for(var i=0;i<files.length;i++){
+        var name=files[i].name.replace(/\.(conf|txt)$/i,'').replace(/[^A-Za-z0-9._-]/g,'_') || ('config-'+(i+1));
+        var body=(await files[i].text()).replace(/\r/g,'').trim();
+        if(/^\[Interface\]/im.test(body) && /^\[Peer\]/im.test(body)) parts.push('# ===== '+name+'.conf ====='+NL+body);
+      }
+      if(!parts.length){ toast(T('هیچ فایل معتبری پیدا نشد.')); return; }
+      $('userConf').value=parts.join(NL+NL)+NL;
+      setSource('user');
+      applyImported(true);
+      lastImportedText=val('userConf');
+      setStatus(parts.length+T(' فایل کانفیگ بارگذاری شد.')+' — '+T('استخراج فیلد‌ها انجام شد.'));
+      toast(parts.length+T(' فایل کانفیگ بارگذاری شد.'));
+      saveState();
+    }catch(e){ setStatus(T('خطا: ')+e.message,true); }
+    this.value='';
   });
   $('buildWarp').addEventListener('click',buildWarp);
   $('saveEps').addEventListener('click',function(){
